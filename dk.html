@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? 🌸</title>
+    <style>
+        body {
+            background-color: #ffe4e1;
+            background-image: radial-gradient(#ffb6c1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Importante para que los corazones no creen scroll */
+            text-align: center;
+            position: relative; /* Necesario para los corazones */
+        }
+
+        /* Corazones flotantes de fondo */
+        .heart-fall {
+            position: absolute;
+            color: #ff1493; /* Rosa más intenso para los corazones */
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none; /* Para que no interfieran con clics */
+            opacity: 0;
+            text-shadow: 0 0 5px rgba(255, 20, 147, 0.5); /* Sombra para que resalten */
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) translateX(0) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+
+        /* Flores decorativas (opcionales si ya tienes la imagen de fondo) */
+        .flower {
+            position: absolute;
+            font-size: 50px;
+            user-select: none;
+            pointer-events: none;
+            color: #ff69b4; /* Color de las flores */
+        }
+        .tl { top: 20px; left: 20px; transform: rotate(-10deg); }
+        .tr { top: 20px; right: 20px; transform: rotate(10deg); }
+        .bl { bottom: 20px; left: 20px; transform: rotate(170deg); }
+        .br { bottom: 20px; right: 20px; transform: rotate(-170deg); }
+
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 4px solid #ffb6c1; 
+            z-index: 10;
+            max-width: 85%;
+            position: relative; /* Para que los elementos dentro no se vean afectados por los corazones */
+        }
+
+        h1 { color: #d02e77; margin-bottom: 10px; font-size: 2.5em; }
+        p { color: #ff69b4; font-size: 1.2rem; }
+
+        .buttons { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            margin-top: 30px; 
+        }
+
+        button { 
+            border: none; 
+            padding: 12px 25px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra para efecto 3D */
+        }
+
+        #si { background-color: #ff69b4; color: white; font-size: 20px; }
+        #no { background-color: #fb8fb1; color: white; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div class="flower tl">🌸</div>
+    <div class="flower tr">🌺</div>
+    <div class="flower bl">🌷</div>
+    <div class="flower br">🌸</div>
+
+    <div class="container">
+        <h1>¿Quieres ser mi San Valentín? 🌸✨</h1>
+        <p>Puedes decir que no, claro... <br> Inténtalo si puedes, jejeje, chiquitita. 😉</p>
+        
+        <div class="buttons">
+            <button id="si" onclick="aceptar()">¡SÍ! 😍</button>
+            <button id="no" onclick="rechazar()">No... 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        let fontSize = 20;
+        let noSize = 16;
+
+        function rechazar() {
+            // El botón SÍ crece
+            fontSize += 35; 
+            document.getElementById('si').style.fontSize = fontSize + "px";
+            document.getElementById('si').style.padding = (fontSize/2) + "px " + fontSize + "px";
+            
+            // El botón NO se achica
+            noSize -= 2;
+            document.getElementById('no').style.fontSize = noSize + "px";
+            document.getElementById('no').style.padding = "5px 10px";
+
+            if (noSize <= 4) {
+                document.getElementById('no').style.display = 'none';
+                // Opcional: si el NO desaparece, el SÍ puede ocupar más espacio
+                document.getElementById('si').style.width = '80%'; 
+                document.getElementById('si').style.margin = 'auto'; 
+            }
+        }
+
+        function aceptar() {
+            alert("¡NO TE PUEDES ESCAPAR DE MÍ, CABEZONA! ❤️\n\nNos vemos el 14.\n\nATT: Tu novio\nPSDT: TE AMO");
+        }
+
+        // Script para la lluvia de corazones
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️'; // Puedes usar '💖' o '💕' también
+            document.body.appendChild(heart);
+
+            heart.style.left = Math.random() * 100 + 'vw'; // Posición horizontal aleatoria
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Duración de caída aleatoria (3-5s)
+            heart.style.fontSize = Math.random() * 10 + 20 + 'px'; // Tamaño aleatorio
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000); // Eliminar el corazón después de 5 segundos
+        }
+
+        setInterval(createHeart, 300); // Crear un corazón cada 300 milisegundos
+    </script>
+</body>
+</html>
